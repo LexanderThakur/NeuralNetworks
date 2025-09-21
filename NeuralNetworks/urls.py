@@ -9,6 +9,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('base.urls')),
     path('generate/',include('api.urls')),
+    path('boundary/',include('api2.urls')),
 ]
 
 # 2. Add this block of code at the very end
