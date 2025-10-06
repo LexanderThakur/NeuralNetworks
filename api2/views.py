@@ -31,7 +31,7 @@ def accuracy_fn(y_true,y_pred):
 
     
 def train(model,loss_fn,optimizer,X,y):
-    epochs=1000
+    epochs=2000
 
 
 

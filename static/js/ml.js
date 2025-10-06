@@ -1,24 +1,3 @@
-// const socket = new WebSocket("ws://127.0.0.1:8000/ws/boundary/");
-
-// socket.onopen = () => {
-//   console.log("WebSocket connected");
-
-//   // Send training data as array of points
-//   const dataPoints = X.map((x, i) => [x, Y[i]]);
-//   const target = colors.map((c) => [c]);
-
-//   socket.send(JSON.stringify({ X: dataPoints, y: target }));
-// };
-
-// socket.onmessage = (event) => {
-//   const data = JSON.parse(event.data);
-//   console.log("Epoch:", data.epoch, "Loss:", data.loss);
-
-//   // If you also want to update Plotly dynamically with a boundary,
-//   // you can implement a separate endpoint that returns the contour
-//   // as JSON, or modify your consumer to send a Plotly-compatible figure.
-// };
-
 async function plot_boundary() {
   try {
     const response = await fetch("/boundry", {

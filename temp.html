@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas id="board" width="1000" height="1000"> </canvas>
+  </body>
+
+  <script>
+    const canvas = document.getElementById("board");
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+    ctx.moveTo(50, 50);
+
+    ctx.lineTo(200, 200);
+    ctx.stroke();
+
+    ctx.fillStyle = "lightblue";
+    ctx.fillRect(200, 200, 100, 60);
+    ctx.fillStyle = "pink";
+    ctx.beginPath();
+    ctx.arc(100, 100, 40, 0, Math.PI * 2); // centerX, centerY, radius, startAngle, endAngle
+    ctx.fill();
+
+    let drawing = false;
+
+    canvas.addEventListener("mousedown", () => (drawing = true));
+    canvas.addEventListener("mouseup", () => {
+      drawing = false;
+      ctx.beginPath(); // reset path after each stroke
+    });
+    canvas.addEventListener("mousemove", draw);
+
+    function draw(e) {
+      if (!drawing) return;
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "black";
+
+      ctx.lineTo(e.offsetX, e.offsetY);
+      ctx.stroke();
+      ctx.beginPath(); // Reset path
+      ctx.moveTo(e.offsetX, e.offsetY);
+    }
+
+    //ctx.clearRect(0, 0, canvas.width, canvas.height);
+  </script>
+</html>

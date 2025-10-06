@@ -19,7 +19,7 @@ function createLayerElement(index) {
   div.className = "layer-row border rounded p-2";
   div.innerHTML = `
           <label>Layer ${index + 1}</label>
-          <input type="number" class="form-control" value="4" min="1" placeholder="Neurons">
+          
           <select class="form-select">
             <option value="relu">ReLU</option>
             <option value="sigmoid">Sigmoid</option>
