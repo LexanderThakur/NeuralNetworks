@@ -15,6 +15,6 @@ async function plot_boundary() {
     const result = await response.json();
     console.log("result recieved");
   } catch (err) {
-    console.log(err || "network err");
+    console.log("network err");
   }
 }
