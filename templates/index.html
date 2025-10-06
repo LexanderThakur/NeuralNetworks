@@ -40,6 +40,36 @@
       .layer-row select {
         width: 100px;
       }
+      #loading-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.5);
+        display: none; /* hidden by default */
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      .spinner {
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #3498db;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
     </style>
   </head>
   <body>
@@ -51,23 +81,23 @@
           <h5>DATA</h5>
           <label class="form-label">Dataset</label>
           <select class="form-select mb-3" id="dataset-type">
-            <option value="circle">Circles</option>
-            <option value="spiral">Spirals</option>
-            <option value="gaussian">Gaussian</option>
+            <option value="circle">circle</option>
+            <option value="moons">moons</option>
+            <option value="blobs">blobs</option>
           </select>
 
-          <span>Noise: <span id="noise-value">1</span></span>
+          <span>Noise: <span id="noise-value">0.01</span></span>
           <input
             type="range"
             class="form-range"
             id="noise"
             min="0"
-            max="10"
-            step="1"
-            value="1"
+            max="0.5"
+            step="0.01"
+            value="0.01"
           />
 
-          <span>Samples: <span id="samples-value">200</span></span>
+          <span>Samples: <span id="samples-value">500</span></span>
           <input
             type="range"
             class="form-range"
@@ -75,7 +105,7 @@
             min="10"
             max="1000"
             step="10"
-            value="200"
+            value="500"
           />
 
           <label class="form-label mt-3">Hidden Layers</label>
@@ -86,6 +116,12 @@
           <button type="button" class="btn btn-light" id="remove-layer">
             Remove
           </button>
+          <br />
+          <select class="form-select fun">
+            <option value="ReLU">ReLU</option>
+            <option value="Sigmoid">Sigmoid</option>
+            <option value="Tanh">Tanh</option>
+          </select>
 
           <div class="card mt-2" style="width: 100%">
             <div class="card-body" id="layers-container"></div>
@@ -101,6 +137,10 @@
           class="col-5 d-flex justify-content-center align-items-center panel"
         >
           <canvas id="nn-canvas" width="600" height="500"></canvas>
+        </div>
+
+        <div id="loading-overlay">
+          <div class="spinner"></div>
         </div>
 
         <!-- Right panel: OUTPUT -->

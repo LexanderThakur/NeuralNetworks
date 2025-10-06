@@ -1,4 +1,6 @@
 async function plot_boundary() {
+  const overlay = document.getElementById("loading-overlay");
+  overlay.style.display = "flex"; // show loading
   try {
     const response = await fetch("/boundry", {
       method: "POST",
@@ -29,5 +31,7 @@ async function plot_boundary() {
     console.log("result recieved");
   } catch (err) {
     console.log("network err");
+  } finally {
+    overlay.style.display = "none"; // hide loading
   }
 }

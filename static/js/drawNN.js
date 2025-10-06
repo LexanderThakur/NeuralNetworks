@@ -10,12 +10,7 @@ const activationColors = {
   Sigmoid: "#66b3ff",
   Tanh: "#66ff66",
 };
-const layers = [
-  { activation: "ReLU" },
-  { activation: "Sigmoid" },
-  { activation: "Sigmoid" },
-  { activation: "Tanh" },
-];
+const layers = [];
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
