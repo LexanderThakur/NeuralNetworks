@@ -55,7 +55,7 @@ async function load() {
     X = result.X.map((p) => p[0]);
     Y = result.X.map((p) => p[1]);
     colors = result.y;
-    await Plotly.newPlot(
+    await Plotly.react(
       "output-plot",
       [
         {

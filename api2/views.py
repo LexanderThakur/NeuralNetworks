@@ -1,12 +1,14 @@
 import torch
 
 from torch import nn 
-#from helper_functions import plot_decision_boundary
+
 
 from rest_framework.response import Response
 
 from rest_framework.decorators import api_view
-
+import numpy as np
+import plotly.graph_objects as go
+import json
 device="cpu"
 
 class Model1(nn.Module):
@@ -29,7 +31,7 @@ def accuracy_fn(y_true,y_pred):
 
     
 def train(model,loss_fn,optimizer,X,y):
-    epochs=1000
+    epochs=3000
 
 
     for epoch in range(epochs):
@@ -51,6 +53,49 @@ def train(model,loss_fn,optimizer,X,y):
             print(f" epoch: {epoch}, acc= {acc}")
 
 
+
+def plot_decision_boundary(model,X,y):
+    x_min,x_max= X[:,0].min() - 0.1 ,X[:,0].max() + 0.1
+    y_min,y_max=X[:,1].min() - 0.1 , X[:,1].max() +0.1
+
+    xx,yy= np.meshgrid(np.linspace(x_min,x_max,101),np.linspace(y_min,y_max,101))
+
+    x_to_pred= torch.from_numpy(np.column_stack((xx.ravel(),yy.ravel()))).float()
+
+    model.eval()
+    with torch.inference_mode():
+        y_logits= model(x_to_pred)
+
+    y_pred= torch.round(torch.sigmoid(y_logits))
+
+    y_pred=y_pred.reshape(xx.shape).detach().numpy()
+
+    fig=go.Figure()
+
+    fig.add_trace(
+        go.Contour(
+            x=np.linspace(x_min,x_max,101),
+            y=np.linspace(y_min,y_max,101),
+            z=y_pred,
+            colorscale="Viridis",
+            opacity=0.6,
+            contours_coloring="fill",
+            showscale=False
+        )
+    )
+    fig.add_trace(go.Scatter(
+        x=X[:,0],
+        y=X[:,1],
+        mode='markers',
+        marker=dict(
+            color=y,
+            colorscale="Viridis",
+            size=6,
+            line=dict(width=0.5,color="black")
+        )
+    ))
+
+    return json.loads(fig.to_json())
 
 
 
@@ -80,5 +125,8 @@ def boundary(request):
 
    
     train(model,loss_fn,optimizer,X,y)
-    return Response({"status":"ok"})
+
+    fig=plot_decision_boundary(model,X,y)
+
+    return Response({"fig":fig,"status":"ok"})
 
